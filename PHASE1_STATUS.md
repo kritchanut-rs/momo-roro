@@ -1,2 +1,0 @@
-# Phase 1 preview — not production ready
-Implemented: answer reveal card (without suspense), streak/best streak, partial special moments (comeback/photo finish), history load for reconnect, corrected sound directory paths. No database rules deployed. Existing scoring race remains unresolved. Other systems not implemented. Syntax checked with Node only; browser and Firebase tests pending. Do not deploy over live game yet.
