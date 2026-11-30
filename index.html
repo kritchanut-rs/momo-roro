@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<link rel="icon" type="image/png" href="./images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HEMO HERO – ภารกิจพิชิตฮีโมฟีเลีย</title>
+<link rel="stylesheet" href="style.css?v=20261130-full-preview">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HEMO HERO - ภารกิจพิชิตฮีโมฟีเลีย">
+<meta property="og:description" content="เกมตอบคำถามออนไลน์แบบ Multiplayer">
+<meta property="og:image" content="https://kritchanut-rs.github.io/hemo-hero/images/preview.png">
+<meta property="og:url" content="https://kritchanut-rs.github.io/hemo-hero/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://kritchanut-rs.github.io/hemo-hero/images/preview.png">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="rbc" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#d62839"/><ellipse cx="50" cy="50" rx="26" ry="21" fill="#b51d2d"/><circle cx="39" cy="45" r="4.5" fill="#fff"/><circle cx="61" cy="45" r="4.5" fill="#fff"/><path d="M40 60q10 9 20 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="plt" viewBox="0 0 100 100"><path d="M50 8c20 0 42 14 40 36 8 20-8 48-40 48S6 70 10 46C8 22 30 8 50 8z" fill="#4c7bd9"/><circle cx="38" cy="46" r="4.5" fill="#fff"/><circle cx="62" cy="46" r="4.5" fill="#fff"/><path d="M40 61q10 8 20 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<div id="demo-badge" hidden>🧪 โหมดทดลอง (Demo) – ไม่ใช่ Multiplayer จริง เล่นคนเดียวในเครื่องนี้ ยังไม่ได้เชื่อมต่อ Firebase</div>
+<div id="loading" hidden><div class="spin"></div></div>
+<div id="toast" role="alert" hidden></div>
+
+<!-- 1. Main Menu -->
+<section id="s-menu" class="screen on">
+  <header class="menu-brand"><strong>✚ HEMO / HERO</strong><span>HEALTH EDUCATION · M.6</span></header>
+  <div class="menu-hero"><div class="menu-copy">
+  <p class="menu-kicker">CLASSROOM CHALLENGE / 01</p>
+  <h1>HEMO <span>HERO</span></h1>
+  <p class="sub">ภารกิจพิชิตฮีโมฟีเลีย<br>เรียนรู้ แข่งขัน และฝึกตัดสินใจในสถานการณ์จำลอง</p>
+  <button class="btn" data-a="go-create">สร้างห้อง (ครู / Host)</button>
+  <button class="btn blue" data-a="go-join">เข้าร่วมห้อง (ผู้เล่น)</button>
+  <button class="btn ghost" id="rj" data-a="rejoin" hidden></button>
+  <button class="btn ghost" id="demo" data-a="demo" hidden>ลองเล่นโหมดทดลอง</button>
+  </div><div class="menu-art" aria-hidden="true">
+  <svg class="hero-art" viewBox="0 0 420 320"><defs><radialGradient id="cell"><stop stop-color="#9d233f"/><stop offset=".55" stop-color="#ed4560"/><stop offset="1" stop-color="#ff8292"/></radialGradient><pattern id="hh-hex" width="28" height="48" patternUnits="userSpaceOnUse"><path d="M14 0L28 8V24L14 32L0 24V8Z M14 32V48" fill="none" stroke="#80aaff" stroke-opacity=".18"/></pattern><clipPath id="hh-clip"><circle class="hh-wave" cx="210" cy="155" r="112" fill="none" stroke="#75baff"/><path d="M210 64L282 94V158Q282 218 210 250Q138 218 138 158V94Z"/></clipPath></defs><g fill="none" stroke="#527ba7" opacity=".45"><circle cx="210" cy="155" r="125"/><circle class="hh-orbit" cx="210" cy="155" r="100" stroke-dasharray="4 8"/><path d="M25 155H395M210 15V295" stroke-dasharray="3 8"/></g><g fill="url(#cell)" stroke="#ff91a0" stroke-width="2"><g class="hh-drift"><g class="hh-turn"><ellipse cx="115" cy="87" rx="46" ry="24" transform="rotate(-30 115 87)"/></g></g><g class="hh-drift"><g class="hh-turn"><ellipse cx="308" cy="220" rx="50" ry="26" transform="rotate(25 308 220)"/></g></g><g class="hh-drift"><g class="hh-turn"><ellipse cx="305" cy="65" rx="26" ry="14" transform="rotate(35 305 65)"/></g></g><g class="hh-drift"><g class="hh-turn"><ellipse cx="92" cy="240" rx="25" ry="13"/></g></g></g><path d="M210 64L282 94V158Q282 218 210 250Q138 218 138 158V94Z" fill="#192c48" stroke="#80aaff" stroke-width="3"/><path d="M210 64L282 94V158Q282 218 210 250Q138 218 138 158V94Z" fill="url(#hh-hex)"/><path class="hh-barrier" d="M210 53L294 88V158Q294 227 210 263Q126 227 126 158V88Z" fill="none" stroke="#74caff" stroke-width="2"/><g clip-path="url(#hh-clip)"><path class="hh-scan" d="M135 155H285" stroke="#9cddff" stroke-width="2"/></g><g class="hh-heart"><path d="M210 98C196 125 171 148 171 173a39 39 0 0 0 78 0c0-25-25-48-39-75Z" fill="#f04460"/><path d="M210 146v48m-24-24h48" stroke="white" stroke-width="10" stroke-linecap="round"/></g><g class="hh-dots" fill="#8abaff"><circle cx="55" cy="170" r="5"/><circle cx="360" cy="130" r="6"/><circle cx="270" cy="270" r="4"/></g><g class="hh-incoming"><path d="M294 155H319" stroke="#ff6685" stroke-width="3" stroke-linecap="round"/><circle cx="294" cy="155" r="3" fill="#ffc1ce"/></g><g class="hh-impact"><circle cx="294" cy="155" r="12" fill="none" stroke="#9cddff"/><path d="M294 137V145M294 165V173M276 155H284M304 155H312" stroke="#bceaff" stroke-width="2"/></g></svg><span class="art-caption">PROTECTION SYSTEM / ACTIVE</span></div></div>
+  <div class="menu-stats"><div><b>03</b><span>ด่านภารกิจ</span></div><div><b>15</b><span>คำถามท้าทาย</span></div><div><b>35–40</b><span>ผู้เล่นเป้าหมาย</span></div></div>
+  <aside class="project-credits" aria-labelledby="credits-title"><h2 id="credits-title">ผลงานนักเรียน ม.6/5</h2><p>โรงเรียนดอนเมืองทหารอากาศบำรุง</p><p>คณะผู้จัดทำ · โครงงานวิชาสุขศึกษา</p><div class="credits-grid"><div class="credit-person"><span class="credit-number">14</span><div><strong>นางสาว ธัญญลักษณ์ คำสวน</strong><small>ม.6/5 · เลขที่ 14</small></div></div><div class="credit-person"><span class="credit-number">16</span><div><strong>นาย กรรชัย สามกรจงศิริ</strong><small>ม.6/5 · เลขที่ 16</small></div></div><div class="credit-person"><span class="credit-number">27</span><div><strong>นาย ธีรภัทร พิบูลย์</strong><small>ม.6/5 · เลขที่ 27</small></div></div><div class="credit-person"><span class="credit-number">29</span><div><strong>นาย กฤชณัท ป่าทองเย็น</strong><small>ม.6/5 · เลขที่ 29</small></div></div></div></aside>
+  <footer class="menu-footer">ฮีโมฟีเลียเป็นโรคทางพันธุกรรม ไม่ใช่โรคติดต่อ · โปรเจกต์วิชาสุขศึกษา ม.6</footer>
+</section>
+
+<!-- 2. Create Room -->
+<section id="s-create" class="screen">
+  <h2>สร้างห้องแข่งขัน</h2>
+  <p>3 ด่าน 15 ข้อ ข้อละ 20 วินาที · ตอบถูก 100 คะแนน + โบนัสความเร็วสูงสุด 50 คะแนน</p>
+  <p>ผู้เล่นสแกน QR หรือกรอกรหัสห้อง ใช้ได้พร้อมกัน 40 คนขึ้นไป</p>
+  <button class="btn" data-a="create">สร้างห้อง</button>
+  <button class="btn ghost" data-a="menu">กลับ</button>
+</section>
+
+<!-- 3. Join Room -->
+<section id="s-join" class="screen">
+  <h2>เข้าร่วมห้อง</h2>
+  <label>รหัสห้อง 6 หลัก<input id="jc" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="123456"></label>
+  <label>ชื่อผู้เล่น (ไม่เกิน 16 ตัวอักษร)<input id="jn" maxlength="16" autocomplete="off" placeholder="ชื่อเล่นของคุณ"></label>
+  <button class="btn blue" data-a="join">เข้าห้อง</button>
+  <button class="btn ghost" data-a="menu">กลับ</button>
+</section>
+
+<!-- 4. Waiting Lobby -->
+<section id="s-lobby" class="screen">
+  <p class="sub">รหัสห้อง</p>
+  <div class="code" id="lc"></div>
+  <div id="qrbox" class="qr"></div>
+  <p class="note" id="lu"></p>
+  <h3>ผู้เล่นในห้อง <span id="pc">0</span> คน</h3>
+  <ul id="pl" class="chips"></ul>
+  <p id="wait" class="sub">รอ Host เริ่มเกม…</p>
+  <button class="btn" id="startbtn" data-a="start">เริ่มเกม</button>
+  <button class="btn ghost" data-a="menu">ออกจากห้อง</button>
+</section>
+
+<!-- 5. Game Question / 6. Emergency Mission (เติมด้วย script.js) -->
+<section id="s-q" class="screen"></section>
+<section id="s-em" class="screen em"></section>
+
+<!-- 7. Leaderboard -->
+<section id="s-board" class="screen">
+  <h2 id="bt">อันดับ</h2>
+  <ol id="lb" class="lb"></ol>
+  <p id="myrank" class="sub"></p>
+  <div class="host" id="bh"></div>
+</section>
+
+<!-- 8. Final Result -->
+<section id="s-final" class="screen">
+  <h2>🏆 ผลการแข่งขัน</h2>
+  <div id="pod" class="pod"></div>
+  <ol id="fl" class="lb"></ol>
+  <p id="fme" class="sub"></p><div id="hh-final-extra"></div>
+  <button class="btn" data-a="menu">กลับเมนูหลัก</button>
+</section>
+
+<section id="s-extra" class="screen"></section>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="firebase-config.js"></script>
+<script src="script.js"></script>
+<script src="sound.js"></script>
+</body>
+</html>
