@@ -88,9 +88,18 @@ document.addEventListener('click', e => {
 }, true);
 
 /* ---- ถูก/ผิด + นับถอยหลัง ---- */
-let revealed = false, cdDone = false, lastLeft = 99;
+let revealed = false, cdDone = false, lastLeft = 99, suspenseNode = null;
 const qo = new MutationObserver(() => {
   const sec = $('#s-q.on') || $('#s-em.on'); if (!sec) return;
+  const suspense = sec.querySelector('.hh-suspense');
+  if (suspense) {
+    if (!suspenseNode) {
+      suspenseNode = suspense; stop('countdown');
+      if (!muted) { try { A.countdown.currentTime = 2 + Math.max(0, 3 - (parseInt(suspense.querySelector('#hh-count')?.textContent, 10) || 3)); safe(A.countdown.play()); } catch (e) {} }
+    }
+    return;
+  }
+  if (suspenseNode) { suspenseNode = null; stop('countdown'); }
   const ex = sec.querySelector('.expl');
   if (ex) {
     stop('countdown');

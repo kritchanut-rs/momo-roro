@@ -166,3 +166,10 @@ body.hh-fullscreen .hh-phase-sub{margin:0;text-wrap:balance}
 @keyframes hh-cinematic-glow{50%{opacity:.4;transform:scale(1.015)}}
 @media(max-height:500px){body.hh-fullscreen .hh-phase-inner > svg.hh-phase-shield{width:70px}body.hh-fullscreen .hh-phase-inner > h1{font-size:clamp(1.5rem,5vw,2.5rem)}body.hh-fullscreen .hh-encounter .hh-enemy{height:100px}}
 @media(prefers-reduced-motion:reduce){body.hh-fullscreen .hh-phase::after{animation:none}}
+
+/* Knowledge Glow Up: persistent selected state */
+#s-extra .hh-panel [data-poll]{min-width:36px;min-height:44px;transition:background .15s,border-color .15s,opacity .15s;}
+#s-extra .hh-panel [data-poll].hh-poll-selected{background:#2563eb;border-color:#93c5fd;color:#fff;opacity:1;box-shadow:0 0 0 2px #93c5fd55;font-weight:700;}
+#s-extra .hh-panel [data-poll].hh-poll-muted{opacity:.45;}
+#s-extra .hh-panel [data-poll]:disabled{cursor:default;}
+#hh-poll.hh-poll-saved{color:#4ade80;font-weight:600;}
